@@ -104,20 +104,6 @@ export default function ProposalsPage() {
             </div>
           )}
 
-          {/* Info box */}
-          {!isAuthenticated && proposals.length > 0 && (
-            <div className="mt-12 bg-industrial-gold/10 rounded-lg p-6 text-center">
-              <h3 className="font-display text-lg font-semibold text-brand-black">
-                Möchtest du abstimmen?
-              </h3>
-              <p className="mt-2 text-sm font-mono text-historic-sepia">
-                Registriere dich als Teilnehmende, um für Projekte zu stimmen und eigene Vorschläge einzureichen.
-              </p>
-              <ButtonLink href="/register" variant="primary" className="mt-4">
-                Jetzt registrieren
-              </ButtonLink>
-            </div>
-          )}
         </div>
       </main>
 
