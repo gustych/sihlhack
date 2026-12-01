@@ -39,6 +39,7 @@
   ],
   "exclude": [
     "node_modules",
-    "solutions"
+    "solutions",
+    ".next-playwright"
   ]
 }

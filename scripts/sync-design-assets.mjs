@@ -24,6 +24,13 @@ const files = [
 ];
 
 if (!packageRoot) {
+  const committed = ['icon.svg', 'lockup.svg', 'wordmark.svg'].map((f) => path.join(brandDest, f))
+    .concat(['base.css', `${brand}.css`].map((f) => path.join(localDesignSystem, f)));
+  const missing = committed.filter((file) => !fs.existsSync(file));
+  if (missing.length) {
+    console.error(`Missing design-tokens package and committed assets: ${missing.map((f) => path.relative(root, f)).join(', ')}`);
+    process.exit(1);
+  }
   console.log('design-tokens package not found; keeping committed design assets.');
   process.exit(0);
 }
