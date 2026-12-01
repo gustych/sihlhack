@@ -23,14 +23,19 @@ const files = [
   { from: 'wordmark.svg', to: 'logo-wordmark.svg' }
 ];
 
-if (!packageRoot) {
-  const committed = ['icon.svg', 'lockup.svg', 'wordmark.svg'].map((f) => path.join(brandDest, f))
+// Assets the app serves; they must exist after a sync or in a clean checkout.
+function assertRequiredAssets() {
+  const required = ['icon.svg', 'lockup.svg', 'wordmark.svg'].map((f) => path.join(brandDest, f))
     .concat(['base.css', `${brand}.css`].map((f) => path.join(localDesignSystem, f)));
-  const missing = committed.filter((file) => !fs.existsSync(file));
+  const missing = required.filter((file) => !fs.existsSync(file));
   if (missing.length) {
-    console.error(`Missing design-tokens package and committed assets: ${missing.map((f) => path.relative(root, f)).join(', ')}`);
+    console.error(`Missing design assets: ${missing.map((f) => path.relative(root, f)).join(', ')}`);
     process.exit(1);
   }
+}
+
+if (!packageRoot) {
+  assertRequiredAssets();
   console.log('design-tokens package not found; keeping committed design assets.');
   process.exit(0);
 }
@@ -55,4 +60,5 @@ for (const cssFile of ['base.css', `${brand}.css`]) {
   fs.copyFileSync(path.join(packageRoot, 'css', cssFile), path.join(localDesignSystem, cssFile));
 }
 
+assertRequiredAssets();
 console.log('Design assets synced.');
