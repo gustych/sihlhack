@@ -3,8 +3,13 @@ import path from 'path';
 
 const root = path.resolve(process.cwd());
 const brand = 'sihlhack';
-const packageRoot = path.join(root, 'node_modules', '@sihliconvalley', 'design-tokens');
-const src = path.join(packageRoot, 'assets', 'logos', brand);
+// The tokens package lives in a sibling checkout on the maintainer's machine.
+// Clean checkouts (CI, Docker) use the copies already committed under public/ and design-system/.
+const packageRoot = [
+  path.join(root, 'node_modules', '@sihliconvalley', 'design-tokens'),
+  path.join(root, '..', 'sihliconvalley-design-tokens'),
+].find((dir) => fs.existsSync(dir));
+const src = packageRoot && path.join(packageRoot, 'assets', 'logos', brand);
 const dest = path.join(root, 'public');
 const brandDest = path.join(dest, 'design-tokens', 'logos', brand);
 const localDesignSystem = path.join(root, 'design-system');
@@ -18,9 +23,9 @@ const files = [
   { from: 'wordmark.svg', to: 'logo-wordmark.svg' }
 ];
 
-if (!fs.existsSync(packageRoot)) {
-  console.error(`Missing design-tokens package at ${packageRoot}`);
-  process.exit(1);
+if (!packageRoot) {
+  console.log('design-tokens package not found; keeping committed design assets.');
+  process.exit(0);
 }
 
 fs.mkdirSync(brandDest, { recursive: true });
