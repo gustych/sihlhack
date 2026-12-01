@@ -761,10 +761,6 @@ export default function AboutPage() {
                   a: 'Wir stellen die Hardware bereit: 3-5 safety-zertifizierte Reference Nodes (Immersion, Water Loop, Heat Pump). Du programmierst die Grid-OS Logik und integrierst Sensoren. Du bringst nur Laptop und Skills mit.',
                 },
                 {
-                  q: 'Was kostet die Teilnahme?',
-                  a: 'CHF 150 pro Person (inkl. allfälliger MWST). Rückerstattung gemäss AGB.',
-                },
-                {
                   q: (
                     <>
                       Was ist eine <a href="/leg" className="text-sihl-red hover:underline">LEG</a>?

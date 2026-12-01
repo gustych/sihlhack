@@ -25,8 +25,6 @@ interface Stats {
     registrationDeadline: string
     minParticipants: number
     maxParticipants: number
-    registrationFeeChf: number
-    registrationOpen: boolean
     proposalsOpen: boolean
   } | null
   allocations: Array<{
@@ -263,9 +261,7 @@ export default function AdminDashboardPage() {
               </div>
               <div>
                 <p className="text-sm text-gray-600">Registrierung</p>
-                <p className={`font-medium ${stats.config.registrationOpen ? 'text-green-600' : 'text-red-600'}`}>
-                  {stats.config.registrationOpen ? 'Offen' : 'Geschlossen'}
-                </p>
+                <p className="font-medium text-red-600">Geschlossen</p>
               </div>
               <div>
                 <p className="text-sm text-gray-600">Vorschläge</p>

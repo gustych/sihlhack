@@ -43,9 +43,9 @@ export default function ProposalsPage() {
                 Projekt vorschlagen
               </ButtonLink>
             ) : (
-              <ButtonLink href="/register" variant="primary">
-                Registrieren zum Abstimmen
-              </ButtonLink>
+              <p className="text-sm font-mono text-historic-sepia">
+                Abstimmen ist nur für bestätigte Teilnehmende möglich.
+              </p>
             )}
           </div>
 

@@ -15,7 +15,6 @@ This project uses a multi-agent system where specialized agents work independent
 /architect [task]
 /frontend [task]
 /backend [task]
-/payment [task]
 /reviewer [task]
 
 # Build phases
@@ -36,7 +35,6 @@ This project uses a multi-agent system where specialized agents work independent
 | Architect | System design, schema | `/architect` |
 | Frontend | UI, pages, effects | `/frontend` |
 | Backend | API, database, auth | `/backend` |
-| Payment | Stripe, funds, refunds | `/payment` |
 | Reviewer | Code review, security | `/reviewer` |
 | Deployer | Deployment coordination | `/deployer` |
 
@@ -87,7 +85,6 @@ Deployment is BLOCKED if:
 │   ├── architect.md
 │   ├── frontend.md
 │   ├── backend.md
-│   ├── payment.md
 │   ├── reviewer.md
 │   ├── deployer.md
 │   ├── discuss.md
