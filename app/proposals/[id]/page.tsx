@@ -188,7 +188,7 @@ export default function ProposalDetailPage({
                   )}
                   {isAuthenticated && !canVote && (
                     <p className="text-xs font-mono text-historic-sepia">
-                      Bezahle deine Anmeldung, um abzustimmen.
+                      Abstimmen ist nur für bestätigte Teilnehmende möglich.
                     </p>
                   )}
                 </CardContent>

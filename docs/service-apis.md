@@ -26,12 +26,6 @@ Notes:
 
 ## Core Participant APIs
 
-- `POST /api/stripe/checkout`
-  - Main event checkout session.
-- `POST /api/snackathons/checkout`
-  - Snackathon checkout session.
-- `POST /api/stripe/webhook`
-  - Payment completion and status updates.
 - `GET/PATCH /api/participants/me`
   - Participant profile data.
 - `GET /api/team-matching`

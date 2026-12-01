@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { desc, eq } from 'drizzle-orm'
-import { db, participants, payments, snackathonRegistrations } from '@/lib/db'
+import { eq } from 'drizzle-orm'
+import { db, participants } from '@/lib/db'
 import { getSession } from '@/lib/auth'
 import { ensureNameSplitColumns } from '@/lib/db/ensure'
 
@@ -56,36 +56,7 @@ export async function GET() {
 
   if (!participant) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
 
-  const [latestPayment] = await db
-    .select({
-      status: payments.status,
-      amountChf: payments.amountChf,
-      paymentMethod: payments.paymentMethod,
-      createdAt: payments.createdAt,
-      refundedAt: payments.refundedAt,
-    })
-    .from(payments)
-    .where(eq(payments.participantId, session.id))
-    .orderBy(desc(payments.createdAt))
-    .limit(1)
-
-  const snackathons = await db
-    .select({
-      id: snackathonRegistrations.id,
-      snackathonId: snackathonRegistrations.snackathonId,
-      status: snackathonRegistrations.status,
-      createdAt: snackathonRegistrations.createdAt,
-      updatedAt: snackathonRegistrations.updatedAt,
-    })
-    .from(snackathonRegistrations)
-    .where(eq(snackathonRegistrations.participantId, session.id))
-    .orderBy(desc(snackathonRegistrations.createdAt))
-
-  return NextResponse.json({
-    participant,
-    latestPayment: latestPayment ?? null,
-    snackathons,
-  })
+  return NextResponse.json({ participant })
 }
 
 export async function PATCH(request: NextRequest) {

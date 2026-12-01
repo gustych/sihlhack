@@ -11,8 +11,7 @@ Repository guidance for code assistants.
 ## Product Model
 
 - Participant-oriented hackathon for Sihlicon Hub.
-- Main event fee: CHF 150.
-- Snackathons: CHF 80 per event.
+- No fees or payment flow. Registration and snackathon sign-ups are closed.
 - 3 package model only:
   - `Sensor Integration`
   - `Multi-Node Safety Coordination`

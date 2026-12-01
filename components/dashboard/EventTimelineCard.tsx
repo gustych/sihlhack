@@ -8,7 +8,6 @@ type PublicConfig = {
   eventName: string
   eventDate: string
   registrationDeadline: string
-  refundDeadline: string
   registrationOpen: boolean
   eventStatus: string
 }
@@ -48,14 +47,11 @@ export function EventTimelineCard() {
     if (!cfg) return null
     const eventDate = new Date(cfg.eventDate)
     const regDeadline = new Date(cfg.registrationDeadline)
-    const refundDeadline = new Date(cfg.refundDeadline)
     return {
       eventDate,
       regDeadline,
-      refundDeadline,
       dlEvent: daysLeft(eventDate),
       dlReg: daysLeft(regDeadline),
-      dlRefund: daysLeft(refundDeadline),
     }
   }, [cfg])
 
@@ -73,12 +69,6 @@ export function EventTimelineCard() {
               <div className="text-sm font-mono text-brand-black">Registrierung bis</div>
               <div className="text-xs font-mono text-historic-sepia">
                 {fmt(derived.regDeadline)} ({Math.max(0, derived.dlReg)}d)
-              </div>
-            </div>
-            <div className="flex items-center justify-between gap-4">
-              <div className="text-sm font-mono text-brand-black">Refund bis</div>
-              <div className="text-xs font-mono text-historic-sepia">
-                {fmt(derived.refundDeadline)} ({Math.max(0, derived.dlRefund)}d)
               </div>
             </div>
             <div className="flex items-center justify-between gap-4">

@@ -12,7 +12,6 @@ function okLabel(ok: boolean) {
 export function NextStepsCard() {
   const { data, isLoading } = useParticipantProfile()
   const p = data?.participant
-  const snackPaid = (data?.snackathons ?? []).some((r) => r.status === 'paid')
 
   const profileOk = !!(p?.firstName && p?.lastName && p?.primaryRole && (p.skills?.length ?? 0) > 0)
   const teamOk = !!(p && (p.teamName || p.lookingForTeam))
@@ -35,10 +34,6 @@ export function NextStepsCard() {
               <div className="flex items-center justify-between gap-4">
                 <div className="text-sm font-mono text-brand-black">Teamstatus (Teamname oder Suche)</div>
                 <div className="text-xs font-mono text-historic-sepia">{okLabel(teamOk)}</div>
-              </div>
-              <div className="flex items-center justify-between gap-4">
-                <div className="text-sm font-mono text-brand-black">Snackathon Teilnahme (CHF 80)</div>
-                <div className="text-xs font-mono text-historic-sepia">{okLabel(snackPaid)}</div>
               </div>
 
               <div className="pt-2 flex items-center gap-4 flex-wrap">
