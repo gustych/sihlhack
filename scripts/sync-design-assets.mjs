@@ -40,6 +40,15 @@ if (!packageRoot) {
   process.exit(0);
 }
 
+// Refuse a partial package before copying anything, so committed assets stay a matched set.
+const requiredSources = ['icon.svg', 'lockup.svg', 'wordmark.svg'].map((f) => path.join(src, f))
+  .concat(['base.css', `${brand}.css`].map((f) => path.join(packageRoot, 'css', f)));
+const missingSources = requiredSources.filter((file) => !fs.existsSync(file));
+if (missingSources.length) {
+  console.error(`Incomplete design-tokens package at ${packageRoot}: missing ${missingSources.map((f) => path.relative(packageRoot, f)).join(', ')}`);
+  process.exit(1);
+}
+
 fs.mkdirSync(brandDest, { recursive: true });
 fs.mkdirSync(localDesignSystem, { recursive: true });
 
