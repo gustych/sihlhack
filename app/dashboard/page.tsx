@@ -5,7 +5,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { ProfileEditorCard } from '@/components/dashboard/ProfileEditorCard'
 import { AnnouncementsCard } from '@/components/dashboard/AnnouncementsCard'
-import { SnackathonCard } from '@/components/dashboard/SnackathonCard'
 import { NextStepsCard } from '@/components/dashboard/NextStepsCard'
 import {
   UserGroupIcon,
@@ -48,7 +47,6 @@ export default function DashboardPage() {
         </div>
         <div className="space-y-6">
           <AnnouncementsCard />
-          <SnackathonCard />
         </div>
       </div>
 

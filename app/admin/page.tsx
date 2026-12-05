@@ -3,18 +3,12 @@
 import { useEffect, useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
-import { formatCHF } from '@/lib/utils'
 import Link from 'next/link'
 
 interface Stats {
   participants: {
     registered: number
     pending: number
-  }
-  payments: {
-    total: number
-    count: number
-    refunded: number
   }
   proposals: {
     count: number
@@ -31,8 +25,6 @@ interface Stats {
     registrationDeadline: string
     minParticipants: number
     maxParticipants: number
-    registrationFeeChf: number
-    registrationOpen: boolean
     proposalsOpen: boolean
   } | null
   allocations: Array<{
@@ -82,8 +74,6 @@ export default function AdminDashboardPage() {
     )
   }
 
-  const prizePool = Math.floor(stats.payments.total * 0.7)
-  const operations = Math.floor(stats.payments.total * 0.3)
   const progress = stats.config
     ? Math.min(100, Math.round((stats.participants.registered / stats.config.minParticipants) * 100))
     : 0
@@ -115,53 +105,6 @@ export default function AdminDashboardPage() {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm font-medium text-gray-600">
-              Einnahmen (Gesamt)
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-brand-black">
-              {formatCHF(stats.payments.total)}
-            </div>
-            <p className="text-sm text-gray-500 mt-1">
-              {stats.payments.count} Zahlungen
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm font-medium text-gray-600">
-              Prize Pool (Überschuss)
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-sihl-red">
-              {formatCHF(prizePool)}
-            </div>
-            <p className="text-sm text-gray-500 mt-1">
-              Verfügbar für Gewinner
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm font-medium text-gray-600">
-              Betrieb (30%)
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-brand-black">
-              {formatCHF(operations)}
-            </div>
-            <p className="text-sm text-gray-500 mt-1">
-              Für Organisation
-            </p>
-          </CardContent>
-        </Card>
       </div>
 
       {/* Progress to Minimum */}
@@ -280,11 +223,6 @@ export default function AdminDashboardPage() {
                 👥 Teilnehmende verwalten
               </Button>
             </Link>
-            <Link href="/admin/payments">
-              <Button variant="outline">
-                💳 Zahlungen anzeigen
-              </Button>
-            </Link>
             {stats.data.pending > 0 && (
               <Link href="/admin/data?status=pending">
                 <Button variant="primary">
@@ -323,9 +261,7 @@ export default function AdminDashboardPage() {
               </div>
               <div>
                 <p className="text-sm text-gray-600">Registrierung</p>
-                <p className={`font-medium ${stats.config.registrationOpen ? 'text-green-600' : 'text-red-600'}`}>
-                  {stats.config.registrationOpen ? 'Offen' : 'Geschlossen'}
-                </p>
+                <p className="font-medium text-red-600">Geschlossen</p>
               </div>
               <div>
                 <p className="text-sm text-gray-600">Vorschläge</p>

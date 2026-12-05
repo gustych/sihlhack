@@ -65,7 +65,7 @@ export function VoteButton({
           ? 'Stimme zurückziehen'
           : canVote
           ? 'Für dieses Projekt stimmen'
-          : 'Registriere dich, um abzustimmen'
+          : 'Abstimmen ist nur für bestätigte Teilnehmende möglich'
       }
     >
       <span className="text-2xl font-display font-bold">

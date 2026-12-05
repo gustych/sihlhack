@@ -178,17 +178,9 @@ export default function ProposalDetailPage({
                       canVote={canVote}
                     />
                   </div>
-                  {!isAuthenticated && (
+                  {!canVote && (
                     <p className="text-xs font-mono text-historic-sepia">
-                      <Link href="/register" className="text-sihl-red hover:underline">
-                        Registriere dich
-                      </Link>
-                      , um abzustimmen.
-                    </p>
-                  )}
-                  {isAuthenticated && !canVote && (
-                    <p className="text-xs font-mono text-historic-sepia">
-                      Bezahle deine Anmeldung, um abzustimmen.
+                      Abstimmen ist nur für bestätigte Teilnehmende möglich.
                     </p>
                   )}
                 </CardContent>

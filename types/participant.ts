@@ -10,22 +10,6 @@ export interface SessionUser {
   registrationStatus: string
 }
 
-export interface PaymentSummary {
-  status: string
-  amountChf: number
-  paymentMethod: string | null
-  createdAt: string
-  refundedAt: string | null
-}
-
-export interface SnackathonRegistrationSummary {
-  id: string
-  snackathonId: string
-  status: string
-  createdAt: string
-  updatedAt: string
-}
-
 export interface ParticipantProfile {
   id: string
   email: string

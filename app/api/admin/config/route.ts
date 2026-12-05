@@ -6,11 +6,8 @@ import { z } from 'zod'
 const updateConfigSchema = z.object({
   eventDate: z.string().optional(),
   registrationDeadline: z.string().optional(),
-  refundDeadline: z.string().optional(),
   minParticipants: z.number().min(1).optional(),
   maxParticipants: z.number().min(1).optional(),
-  registrationFeeChf: z.number().min(0).optional(),
-  registrationOpen: z.boolean().optional(),
   proposalsOpen: z.boolean().optional(),
 })
 
@@ -51,20 +48,11 @@ export async function PUT(request: NextRequest) {
   if (result.data.registrationDeadline) {
     updates.registrationDeadline = new Date(result.data.registrationDeadline)
   }
-  if (result.data.refundDeadline) {
-    updates.refundDeadline = new Date(result.data.refundDeadline)
-  }
   if (result.data.minParticipants !== undefined) {
     updates.minParticipants = result.data.minParticipants
   }
   if (result.data.maxParticipants !== undefined) {
     updates.maxParticipants = result.data.maxParticipants
-  }
-  if (result.data.registrationFeeChf !== undefined) {
-    updates.registrationFeeChf = result.data.registrationFeeChf
-  }
-  if (result.data.registrationOpen !== undefined) {
-    updates.registrationOpen = result.data.registrationOpen
   }
   if (result.data.proposalsOpen !== undefined) {
     updates.proposalsOpen = result.data.proposalsOpen

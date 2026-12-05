@@ -29,33 +29,7 @@ export default function AGBPage() {
 
             <section>
               <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                2. Teilnahmegebühr und Zahlungsbedingungen
-              </h2>
-              <p className="text-historic-sepia">
-                Die Teilnahmegebühr beträgt CHF 150.00 pro Person (inkl. allfälliger MWST). Die Zahlung erfolgt über Stripe und ist bei der Anmeldung fällig. Ein allfälliger Überschuss nach Deckung der Betriebskosten kann in den Preisgeldpool fliessen.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                3. Rückerstattung
-              </h2>
-              <p className="text-historic-sepia">
-                Falls die Mindestteilnehmerzahl bis zur Anmeldefrist nicht erreicht wird, erfolgt eine vollständige Rückerstattung aller Teilnahmegebühren. Bei Absage durch den Veranstalter aus anderen Gründen gilt ebenfalls eine vollständige Rückerstattung.
-              </p>
-              <p className="text-historic-sepia mt-4">
-                Bei Stornierung durch Teilnehmende gelten folgende Regelungen:
-              </p>
-              <ul className="list-disc pl-6 text-historic-sepia mt-2 space-y-1">
-                <li>Bis 30 Tage vor Event: 100% Rückerstattung</li>
-                <li>15 bis 29 Tage vor Event: 50% Rückerstattung</li>
-                <li>Weniger als 15 Tage vor Event: Keine Rückerstattung</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                4. Projektvorschläge und Abstimmung
+                2. Projektvorschläge und Abstimmung
               </h2>
               <p className="text-historic-sepia">
                 Registrierte Teilnehmende können Projektvorschläge einreichen und über alle eingereichten Projekte abstimmen. Die Projekte mit den meisten Stimmen werden am Event bearbeitet. Der Veranstalter behält sich das Recht vor, Projektvorschläge abzulehnen, die gegen geltendes Recht oder ethische Grundsätze verstossen.
@@ -64,7 +38,7 @@ export default function AGBPage() {
 
             <section>
               <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                5. Preisgeld und Competition-Modell
+                3. Preisgeld und Competition-Modell
               </h2>
               <p className="text-historic-sepia">
                 sihlhack funktioniert als Competition: Etwa 20 Teams arbeiten parallel an 4 gleichwertigen Challenges.
@@ -75,7 +49,7 @@ export default function AGBPage() {
 
             <section>
               <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                6. Geistiges Eigentum und Lizenzierung
+                4. Geistiges Eigentum und Lizenzierung
               </h2>
               
               <p className="text-historic-sepia mb-4">
@@ -85,7 +59,7 @@ export default function AGBPage() {
               </p>
 
               <h3 className="font-display text-lg font-semibold text-brand-black mb-3 mt-6">
-                6.1 Hardware (Der Körper)
+                4.1 Hardware (Der Körper)
               </h3>
               <p className="text-historic-sepia mb-2">
                 Alle Hardware-Designs, thermische Architekturen, CAD-Dateien, Schematics und Stücklisten (BOM) 
@@ -97,7 +71,7 @@ export default function AGBPage() {
               </p>
 
               <h3 className="font-display text-lg font-semibold text-brand-black mb-3 mt-6">
-                6.2 Software/Grid-OS (Das Gewissen)
+                4.2 Software/Grid-OS (Das Gewissen)
               </h3>
               <p className="text-historic-sepia mb-2">
                 Grid-OS Software (Scheduler, Orchestrator, Verhandlungslogik, Grid-Interface Code) wird unter 
@@ -132,7 +106,7 @@ export default function AGBPage() {
               </p>
 
               <h3 className="font-display text-lg font-semibold text-brand-black mb-3 mt-6">
-                6.3 Rechte der Teilnehmenden
+                4.3 Rechte der Teilnehmenden
               </h3>
               <p className="text-historic-sepia mb-2">
                 Teilnehmende behalten alle Urheberrechte an ihren Beiträgen (Art. 2 URG). Die Veröffentlichung 
@@ -145,7 +119,7 @@ export default function AGBPage() {
               </p>
 
               <h3 className="font-display text-lg font-semibold text-brand-black mb-3 mt-6">
-                6.4 Lizenz-Compliance
+                4.4 Lizenz-Compliance
               </h3>
               <p className="text-historic-sepia mb-2">
                 Teilnehmende verpflichten sich, die Lizenzbedingungen einzuhalten. Bei Verstössen gegen die 
@@ -160,16 +134,16 @@ export default function AGBPage() {
 
             <section>
               <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                7. Verhaltenskodex
+                5. Verhaltenskodex
               </h2>
               <p className="text-historic-sepia">
-                Alle Teilnehmenden verpflichten sich zu respektvollem Umgang miteinander. Diskriminierung, Belästigung oder störendes Verhalten führt zum sofortigen Ausschluss ohne Rückerstattung.
+                Alle Teilnehmenden verpflichten sich zu respektvollem Umgang miteinander. Diskriminierung, Belästigung oder störendes Verhalten führt zum sofortigen Ausschluss.
               </p>
             </section>
 
             <section>
               <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                8. Haftung
+                6. Haftung
               </h2>
               <p className="text-historic-sepia">
                 Der Veranstalter haftet nicht für Schäden, die während des Events entstehen, ausser bei grober Fahrlässigkeit oder Vorsatz. Teilnehmende sind für ihre persönlichen Gegenstände selbst verantwortlich.
@@ -178,7 +152,7 @@ export default function AGBPage() {
 
             <section>
               <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                9. Datenschutz
+                7. Datenschutz
               </h2>
               <p className="text-historic-sepia">
                 Die Verarbeitung personenbezogener Daten erfolgt gemäss unserer <a href="/datenschutz" className="text-sihl-red hover:underline">Datenschutzerklärung</a> und dem Schweizer Datenschutzgesetz (DSG).
@@ -187,7 +161,7 @@ export default function AGBPage() {
 
             <section>
               <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                10. Anwendbares Recht und Gerichtsstand
+                8. Anwendbares Recht und Gerichtsstand
               </h2>
               <p className="text-historic-sepia">
                 Es gilt Schweizer Recht. Gerichtsstand ist Baden, Kanton Aargau, Schweiz.
@@ -196,7 +170,7 @@ export default function AGBPage() {
 
             <section>
               <p className="text-historic-sepia text-xs mt-8">
-                Stand: Dezember 2024
+                Stand: Dezember 2026
               </p>
             </section>
           </div>

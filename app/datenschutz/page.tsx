@@ -40,7 +40,6 @@ export default function DatenschutzPage() {
               </p>
               <ul className="list-disc pl-6 text-historic-sepia mt-2 space-y-1">
                 <li>Name und E-Mail-Adresse (bei Registrierung)</li>
-                <li>Zahlungsinformationen (über Stripe verarbeitet)</li>
                 <li>Projektvorschläge und Abstimmungen</li>
                 <li>Technische Daten (IP-Adresse, Browser, Geräteinformationen)</li>
               </ul>
@@ -69,16 +68,7 @@ export default function DatenschutzPage() {
 
             <section>
               <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                4. Zahlungsabwicklung
-              </h2>
-              <p className="text-historic-sepia">
-                Die Zahlungsabwicklung erfolgt über Stripe, Inc. Bei der Zahlung werden Ihre Zahlungsdaten direkt an Stripe übermittelt und dort verarbeitet. Wir speichern keine vollständigen Kreditkartendaten. Stripes Datenschutzerklärung finden Sie unter: <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" className="text-sihl-red hover:underline">stripe.com/privacy</a>
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                5. E-Mail-Kommunikation
+                4. E-Mail-Kommunikation
               </h2>
               <p className="text-historic-sepia">
                 Für den Versand von E-Mails (Magic-Link-Authentifizierung, Benachrichtigungen) nutzen wir Resend. Ihre E-Mail-Adresse wird ausschliesslich für die Kommunikation im Rahmen von sihlhack verwendet.
@@ -91,7 +81,7 @@ export default function DatenschutzPage() {
 
             <section>
               <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                6. Datenspeicherung
+                5. Datenspeicherung
               </h2>
               <p className="text-historic-sepia">
                 Ihre Daten werden auf Servern von Vercel (Hosting) und Neon (Datenbank) gespeichert. Beide Anbieter erfüllen hohe Datenschutzstandards und bieten Serverstandorte in der EU an.
@@ -103,7 +93,7 @@ export default function DatenschutzPage() {
 
             <section>
               <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                7. Ihre Rechte
+                6. Ihre Rechte
               </h2>
               <p className="text-historic-sepia">
                 Nach dem Schweizer Datenschutzgesetz (DSG) haben Sie folgende Rechte:
@@ -121,7 +111,7 @@ export default function DatenschutzPage() {
 
             <section>
               <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                8. Cookies
+                7. Cookies
               </h2>
               <p className="text-historic-sepia">
                 Diese Website verwendet folgende Cookies:
@@ -133,7 +123,7 @@ export default function DatenschutzPage() {
 
             <section>
               <h2 className="font-display text-xl font-semibold text-brand-black mb-4">
-                9. Änderungen
+                8. Änderungen
               </h2>
               <p className="text-historic-sepia">
                 Wir behalten uns vor, diese Datenschutzerklärung anzupassen, um sie an geänderte Rechtslagen oder Änderungen unserer Dienstleistungen anzupassen.
@@ -142,7 +132,7 @@ export default function DatenschutzPage() {
 
             <section>
               <p className="text-historic-sepia text-xs mt-8">
-                Stand: Dezember 2024
+                Stand: Dezember 2026
               </p>
             </section>
           </div>

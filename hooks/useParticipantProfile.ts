@@ -1,12 +1,10 @@
 'use client'
 
 import useSWR from 'swr'
-import type { ParticipantProfile, PaymentSummary, SnackathonRegistrationSummary } from '@/types/participant'
+import type { ParticipantProfile } from '@/types/participant'
 
 type ProfileResponse = {
   participant: ParticipantProfile
-  latestPayment: PaymentSummary | null
-  snackathons?: SnackathonRegistrationSummary[]
 }
 
 const fetcher = async (url: string): Promise<ProfileResponse | null> => {

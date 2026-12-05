@@ -50,7 +50,6 @@ function csvToSkills(csv: string) {
 export function ProfileEditorCard() {
   const { data, isLoading, error, mutate } = useParticipantProfile()
   const participant = data?.participant ?? null
-  const latestPayment = data?.latestPayment ?? null
 
   const initial: FormState | null = useMemo(() => {
     if (!participant) return null
@@ -275,11 +274,6 @@ export function ProfileEditorCard() {
               </Button>
               {saveMsg && (
                 <div className="text-sm font-mono text-historic-sepia">{saveMsg}</div>
-              )}
-              {latestPayment && (
-                <div className="ml-auto text-xs font-mono text-historic-sepia">
-                  Letzte Zahlung: CHF {latestPayment.amountChf} ({latestPayment.status})
-                </div>
               )}
             </div>
           </div>

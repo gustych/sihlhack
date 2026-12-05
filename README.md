@@ -4,11 +4,9 @@ Participant-oriented hackathon for the Sihlicon Hub: battery, compute, heat, res
 
 ## Current Model
 
-- Participants pay, participants build, participants own code.
-- Main registration fee: CHF 150.
-- Snackathons: CHF 80 per event.
+- Participants build, participants own code.
+- No fees and no payment flow. Registration and snackathon sign-ups are closed.
 - Corporate sponsors do not set challenge scope.
-- Refund rules are defined in `app/agb/page.tsx`.
 
 ## Main Event Scope
 
@@ -52,7 +50,7 @@ Participant-oriented hackathon for the Sihlicon Hub: battery, compute, heat, res
 
 - Next.js 16, TypeScript, Tailwind CSS 3
 - Vercel Postgres + Drizzle ORM
-- Stripe, Resend
+- Resend
 - Playwright smoke test for sim dashboard
 
 ## Commands
