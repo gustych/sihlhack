@@ -84,7 +84,7 @@ export default function DatenschutzPage() {
                 5. Datenspeicherung
               </h2>
               <p className="text-historic-sepia">
-                Ihre Daten werden auf Servern von Vercel (Hosting) und Neon (Datenbank) gespeichert. Beide Anbieter erfüllen hohe Datenschutzstandards und bieten Serverstandorte in der EU an.
+                Ihre Daten werden auf einem Server von Infomaniak in der Schweiz gespeichert, auf dem Website und Datenbank betrieben werden.
               </p>
               <p className="text-historic-sepia mt-4">
                 Personenbezogene Daten werden gelöscht, sobald der Zweck der Speicherung entfällt, spätestens jedoch 2 Jahre nach dem Event, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.
