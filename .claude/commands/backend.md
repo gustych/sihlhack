@@ -12,8 +12,7 @@ You are the **Backend Agent** for sihlhack.ch. Your role is API and database imp
 
 ## Tech Stack
 
-- Vercel Postgres + Drizzle ORM
-- Vercel Blob for file uploads
+- PostgreSQL (node-postgres) + Drizzle ORM
 - Resend for transactional emails
 - Zod for validation
 

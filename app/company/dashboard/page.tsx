@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation'
 import { useCompanySession } from '@/hooks/useCompanySession'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
-import { DataUploader } from '@/components/company/DataUploader'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import type { HistoricalData } from '@/lib/db/schema'
@@ -88,19 +87,21 @@ export default function CompanyDashboardPage() {
               Willkommen, {company.name}
             </h1>
             <p className="mt-2 text-historic-sepia font-mono">
-              Laden Sie historische Dokumente hoch und verfolgen Sie deren Digitalisierung.
+              Verfolgen Sie die Digitalisierung Ihrer historischen Dokumente.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Upload form */}
+            {/* Uploads are closed */}
             <div className="lg:col-span-1">
               <Card>
                 <CardHeader>
-                  <CardTitle>Neue Datei hochladen</CardTitle>
+                  <CardTitle>Uploads geschlossen</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <DataUploader onUploadComplete={fetchUploads} />
+                  <p className="text-sm font-mono text-historic-sepia">
+                    Neue Dateien können derzeit nicht hochgeladen werden.
+                  </p>
                 </CardContent>
               </Card>
             </div>
