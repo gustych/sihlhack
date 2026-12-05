@@ -3,8 +3,13 @@ import path from 'path';
 
 const root = path.resolve(process.cwd());
 const brand = 'sihlhack';
-const packageRoot = path.join(root, 'node_modules', '@sihliconvalley', 'design-tokens');
-const src = path.join(packageRoot, 'assets', 'logos', brand);
+// The tokens package lives in a sibling checkout on the maintainer's machine.
+// Clean checkouts (CI, Docker) use the copies already committed under public/ and design-system/.
+const packageRoot = [
+  path.join(root, 'node_modules', '@sihliconvalley', 'design-tokens'),
+  path.join(root, '..', 'sihliconvalley-design-tokens'),
+].find((dir) => fs.existsSync(dir));
+const src = packageRoot && path.join(packageRoot, 'assets', 'logos', brand);
 const dest = path.join(root, 'public');
 const brandDest = path.join(dest, 'design-tokens', 'logos', brand);
 const localDesignSystem = path.join(root, 'design-system');
@@ -18,8 +23,29 @@ const files = [
   { from: 'wordmark.svg', to: 'logo-wordmark.svg' }
 ];
 
-if (!fs.existsSync(packageRoot)) {
-  console.error(`Missing design-tokens package at ${packageRoot}`);
+// Assets the app serves; they must exist after a sync or in a clean checkout.
+function assertRequiredAssets() {
+  const required = ['icon.svg', 'lockup.svg', 'wordmark.svg'].map((f) => path.join(brandDest, f))
+    .concat(['base.css', `${brand}.css`].map((f) => path.join(localDesignSystem, f)));
+  const missing = required.filter((file) => !fs.existsSync(file));
+  if (missing.length) {
+    console.error(`Missing design assets: ${missing.map((f) => path.relative(root, f)).join(', ')}`);
+    process.exit(1);
+  }
+}
+
+if (!packageRoot) {
+  assertRequiredAssets();
+  console.log('design-tokens package not found; keeping committed design assets.');
+  process.exit(0);
+}
+
+// Refuse a partial package before copying anything, so committed assets stay a matched set.
+const requiredSources = ['icon.svg', 'lockup.svg', 'wordmark.svg'].map((f) => path.join(src, f))
+  .concat(['base.css', `${brand}.css`].map((f) => path.join(packageRoot, 'css', f)));
+const missingSources = requiredSources.filter((file) => !fs.existsSync(file));
+if (missingSources.length) {
+  console.error(`Incomplete design-tokens package at ${packageRoot}: missing ${missingSources.map((f) => path.relative(packageRoot, f)).join(', ')}`);
   process.exit(1);
 }
 
@@ -43,4 +69,5 @@ for (const cssFile of ['base.css', `${brand}.css`]) {
   fs.copyFileSync(path.join(packageRoot, 'css', cssFile), path.join(localDesignSystem, cssFile));
 }
 
+assertRequiredAssets();
 console.log('Design assets synced.');

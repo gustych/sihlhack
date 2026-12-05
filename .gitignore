@@ -50,3 +50,6 @@ private/
 
 # Future Communications Content (internal only)
 future-comms/
+
+# Playwright dev server build output (NEXT_DIST_DIR)
+.next-playwright/
