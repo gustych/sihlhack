@@ -436,7 +436,7 @@ sihlhack/
 │   │   ├── companies/
 │   │   │   ├── route.ts
 │   │   │   └── [id]/route.ts
-│   │   ├── upload/route.ts             # Vercel Blob upload
+│   │   ├── upload/route.ts             # List company uploads
 │   │   ├── funds/route.ts
 │   │   └── cron/
 │   │       └── check-event-status/route.ts
