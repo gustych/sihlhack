@@ -1,12 +1,12 @@
 import { config } from 'dotenv'
-import { drizzle } from 'drizzle-orm/neon-http'
-import { neon } from '@neondatabase/serverless'
+import { drizzle } from 'drizzle-orm/node-postgres'
+import { Pool } from 'pg'
 import { eventConfig, budgetPositions } from './schema'
 
 config({ path: '.env.local' })
 
-const sql = neon(process.env.DATABASE_URL!)
-const db = drizzle(sql)
+const pool = new Pool({ connectionString: process.env.DATABASE_URL })
+const db = drizzle(pool)
 
 async function seed() {
   console.log('Seeding database...')
@@ -111,4 +111,6 @@ async function seed() {
   console.log('Potential revenue: CHF 21\'600')
 }
 
-seed().catch(console.error)
+seed()
+  .catch(console.error)
+  .finally(() => pool.end())

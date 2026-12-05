@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { sql } from '@vercel/postgres'
+import { sql } from '@/lib/db/client'
 import { getSession } from '@/lib/auth'
 
 const ADMIN_EMAILS = new Set(['admin@sihlhack.ch', 'gusta@sihlhack.ch'])

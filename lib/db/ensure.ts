@@ -1,4 +1,4 @@
-import { sql } from '@vercel/postgres'
+import { sql } from './client'
 
 let ensureNamesPromise: Promise<void> | null = null
 let ensureSimRunsPromise: Promise<void> | null = null
