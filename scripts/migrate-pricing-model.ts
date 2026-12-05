@@ -1,10 +1,10 @@
 import { config } from 'dotenv'
-import { Pool } from 'pg'
+import { DatabaseUrlPool } from '../lib/db/pool'
 import { createSql } from '../lib/db/sql'
 
 config({ path: '.env.local' })
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL })
+const pool = new DatabaseUrlPool()
 const sql = createSql(pool)
 
 async function migrate() {

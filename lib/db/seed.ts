@@ -1,11 +1,11 @@
 import { config } from 'dotenv'
 import { drizzle } from 'drizzle-orm/node-postgres'
-import { Pool } from 'pg'
+import { DatabaseUrlPool } from './pool'
 import { eventConfig, budgetPositions } from './schema'
 
 config({ path: '.env.local' })
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL })
+const pool = new DatabaseUrlPool()
 const db = drizzle(pool)
 
 async function seed() {
