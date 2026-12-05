@@ -1,5 +1,5 @@
 import { randomUUID } from 'crypto'
-import { sql } from '@vercel/postgres'
+import { sql } from '../../lib/db/client'
 import { expect, test } from '@playwright/test'
 
 function createSessionToken(participantId: string): string {

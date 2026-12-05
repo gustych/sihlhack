@@ -1,9 +1,11 @@
 import { config } from 'dotenv'
-import { neon } from '@neondatabase/serverless'
+import { DatabaseUrlPool } from '../lib/db/pool'
+import { createSql } from '../lib/db/sql'
 
 config({ path: '.env.local' })
 
-const sql = neon(process.env.DATABASE_URL!)
+const pool = new DatabaseUrlPool()
+const sql = createSql(pool)
 
 async function migrate() {
   console.log('Running pricing model migration...')
@@ -27,12 +29,12 @@ async function migrate() {
 
     // 2. Add new columns to event_config if they don't exist
     // Check if columns exist first
-    const columns = await sql`
+    const columns = await sql<{ column_name: string }>`
       SELECT column_name
       FROM information_schema.columns
       WHERE table_name = 'event_config'
     `
-    const columnNames = columns.map(c => c.column_name)
+    const columnNames = columns.rows.map(c => c.column_name)
 
     if (!columnNames.includes('prize_first')) {
       await sql`ALTER TABLE event_config ADD COLUMN prize_first integer DEFAULT 50 NOT NULL`
@@ -82,4 +84,4 @@ async function migrate() {
   }
 }
 
-migrate()
+migrate().finally(() => pool.end())

@@ -1,7 +1,7 @@
-import { sql } from '@vercel/postgres'
-import { drizzle } from 'drizzle-orm/vercel-postgres'
+import { drizzle } from 'drizzle-orm/node-postgres'
+import { pool } from './client'
 import * as schema from './schema'
 
-export const db = drizzle(sql, { schema })
+export const db = drizzle(pool, { schema })
 
 export * from './schema'

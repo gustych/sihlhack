@@ -49,7 +49,7 @@ Participant-oriented hackathon for the Sihlicon Hub: battery, compute, heat, res
 ## Tech Stack
 
 - Next.js 16, TypeScript, Tailwind CSS 3
-- Vercel Postgres + Drizzle ORM
+- PostgreSQL (node-postgres) + Drizzle ORM
 - Resend
 - Playwright smoke test for sim dashboard
 
